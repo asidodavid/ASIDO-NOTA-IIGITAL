@@ -9,8 +9,8 @@ android {
         applicationId 'id.asido.notadigital.mandiri.logo2026'
         minSdk 29
         targetSdk 34
-        versionCode 4
-        versionName '2.3.0-mandiri-logo'
+        versionCode 5
+        versionName '2.3.1-mandiri-logo-fix'
     }
 }
 dependencies {
