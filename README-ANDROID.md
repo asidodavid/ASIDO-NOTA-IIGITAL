@@ -22,3 +22,9 @@ This debug APK is for direct testing and is not signed for Play Store distributi
 ## Build Mandiri 2.1.0
 
 Paket aplikasi mandiri menggunakan `id.asido.notadigital.mandiri` agar dapat dipasang berdampingan dengan aplikasi ASIDO sebelumnya. Versi aplikasi: `2.1.0`.
+
+
+## ASIDO 2.3.3
+- Logo ASIDO asli ditanam langsung sebagai data URI agar ekspor canvas nota PNG untuk WhatsApp dan PDF tidak terkena pembatasan origin file lokal.
+- PDF memakai sumber gambar logo yang sama secara langsung.
+- Paket aplikasi mempertahankan ID khusus aplikasi ketujuh; versionCode 7, versionName 2.3.3.
