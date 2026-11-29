@@ -6,11 +6,11 @@ android {
     compileSdk 35
     defaultConfig {
         // Unique package: installs alongside the existing ASIDO Nota Digital 2.0.0.
-        applicationId 'id.asido.notadigital.mandiri.logo2026'
+        applicationId 'id.asido.notadigital.mandiri.logo2026.v232'
         minSdk 29
         targetSdk 34
-        versionCode 5
-        versionName '2.3.1-mandiri-logo-fix'
+        versionCode 6
+        versionName '2.3.2-mandiri-logo-installfix'
     }
 }
 dependencies {
