@@ -203,7 +203,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void scheduleTempoReminders(String json) {
             runOnUiThread(() -> requestOrScheduleTempoReminders(json));
         }
-        @JavascriptInterface public String version() { return "2.1.1"; }
+        @JavascriptInterface public String version() { return "2.3.4"; }
     }
     private void nativeSharePng(String dataUrl, String fileName, String customer) {
         try {
