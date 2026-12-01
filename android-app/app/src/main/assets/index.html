@@ -65,7 +65,7 @@
 <div style="margin:12px 0;padding:12px;border:1px solid #d8e2ef;border-radius:12px;background:#f8fbff">
  <strong style="color:#123c7a">💾 Cadangan dan Pemulihan Data</strong>
  <p class="muted" style="margin:5px 0 9px">Simpan nota, daftar barang, dan data Pembukuan ASIDO (Cash, Tempo, Lunas, cicilan, serta tanggal pelunasan) ke file JSON. File ini dapat dipindahkan ke perangkat lain.</p>
- <div class="buttons"><button type="button" id="exportData" class="green">Ekspor Cadangan JSON</button></div>
+ <div class="buttons"><button type="button" id="exportData" class="green">① Simpan JSON ke HP + ② Kirim ke Google Drive</button></div>
  <div class="buttons" style="margin-top:8px">
   <button type="button" id="visibleImportMergeBtn" class="secondary">Impor &amp; Gabungkan</button>
   <button type="button" id="visibleImportReplaceBtn" class="secondary">Impor &amp; Samakan Data</button>
@@ -389,7 +389,13 @@ $('exportData').onclick=()=>{
    const stamp=new Date().toISOString().replace(/[:.]/g,'-');
    const nativeResult=String(window.AndroidAsido.saveJson(backupJson,'ASIDO-Backup-'+stamp+'.json'));
    if(!nativeResult.startsWith('OK|'))throw new Error(nativeResult.replace(/^ERROR\|/,'')||'Android gagal menyimpan cadangan JSON.');
-   status.textContent='Cadangan JSON Nota + Pembukuan berhasil disimpan di HP, folder Downloads/ASIDO. Simpan juga salinannya ke Google Drive.';
+   status.textContent='① Berhasil: JSON Nota + Pembukuan sudah disimpan di HP, Downloads/ASIDO. ② Membuka menu berbagi Android; pilih Google Drive, lalu pilih folder ASIDO backup emergency dan tekan Simpan/Upload.';
+   if(window.AndroidAsido&&typeof window.AndroidAsido.shareSavedJson==='function'){
+    const shareResult=String(window.AndroidAsido.shareSavedJson());
+    if(!shareResult.startsWith('OK|'))status.textContent+=' Menu berbagi tidak terbuka: '+shareResult.replace(/^ERROR\\|/,'')+'. File lokal tetap aman di Downloads/ASIDO.';
+   }else{
+    status.textContent+=' File lokal aman; fitur berbagi Android tidak tersedia pada build ini.';
+   }
    return;
   }
   const blob=new Blob([backupJson],{type:'application/json'});
