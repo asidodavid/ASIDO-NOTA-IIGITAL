@@ -28,3 +28,9 @@ Paket aplikasi mandiri menggunakan `id.asido.notadigital.mandiri` agar dapat dip
 - Logo ASIDO asli ditanam langsung sebagai data URI agar ekspor canvas nota PNG untuk WhatsApp dan PDF tidak terkena pembatasan origin file lokal.
 - PDF memakai sumber gambar logo yang sama secara langsung.
 - Paket aplikasi mempertahankan ID khusus aplikasi ketujuh; versionCode 7, versionName 2.3.3.
+
+## Release 2.3.4 (branch `fix/asido-backup-drive-eas-234`)
+- Android versionCode 8 and versionName `2.3.4-mandiri-backup-drive`.
+- Native bridge version reports 2.3.4.
+- Export JSON saves locally to `Downloads/ASIDO` first, then opens Android sharing so the user can select Google Drive and confirm the destination.
+- Google Drive direct OAuth upload is not configured; user confirmation in the Drive app is still required.
